@@ -9,15 +9,15 @@ button{display:block;width:100%;min-height:52px;font-size:18px;border:0;backgrou
 <h1>这是「没跳进 App」时会看到的领取页</h1>
 <p>看到这页 = 这次点击<b>没有</b>打开 App。</p>
 <div class="code" id="code">—</div>
-<button id="dl">复制领取码并去下载 App</button>
-<button id="cp">只复制，不跳转</button>
+<button id="dl">复制领取链接并去下载 App</button>
+<button id="cp">只复制链接，不跳转</button>
 <p id="st"></p>
 <p class="note">浏览器标识：<span id="ua"></span></p>
 <script>
 const c=new URLSearchParams(location.search).get('c')||'BQ-TEST01';
 document.getElementById('code').textContent=c;
 document.getElementById('ua').textContent=navigator.userAgent;
-const text='我刚做完测评，想看完整报告 '+c;
+const text=location.origin+'/claim?c='+encodeURIComponent(c);
 async function copy(){
   try{await navigator.clipboard.writeText(text);return 'clipboard API 成功';}
   catch(e){
