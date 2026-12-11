@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>测评结果页（测试）</title>
+<style>body{font:17px/1.6 -apple-system,sans-serif;margin:0;padding:28px 20px;background:#1d1a2b;color:#f3eefc}h1{font-size:22px}
+a.btn,button{display:block;box-sizing:border-box;width:100%;min-height:52px;line-height:52px;text-align:center;font-size:18px;border:0;background:#f3eefc;color:#1d1a2b;border-radius:10px;margin:12px 0;text-decoration:none}
+.note{font-size:14px;color:#b9b1cc;word-break:break-all}#st{font-weight:700;color:#ffb199}</style></head>
+<body>
+<h1>测评结果页（模拟）</h1>
+<p>你是：自分のせいにしちゃうタイプ。完整报告已锁。</p>
+<a class="btn" id="go">① 在 App 里看完整报告（链接）</a>
+<button id="cp">② 只测复制领取码</button>
+<p id="st"></p>
+<p class="note">本页域名：<span id="host"></span><br>链接指向：<span id="tgt"></span><br>浏览器标识：<span id="ua"></span></p>
+<script>
+const LINK='https://celia-cx.github.io/claim?c=BQ-TEST01';
+document.getElementById('go').href=LINK;
+document.getElementById('host').textContent=location.host;
+document.getElementById('tgt').textContent=LINK;
+document.getElementById('ua').textContent=navigator.userAgent;
+document.getElementById('cp').onclick=async()=>{
+  const text='我刚做完测评，想看完整报告 BQ-TEST01';
+  let r;
+  try{await navigator.clipboard.writeText(text);r='clipboard API 成功';}
+  catch(e){const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);r=document.execCommand('copy')?'旧方法 execCommand 成功':'复制失败：'+e;t.remove();}
+  document.getElementById('st').textContent=r;
+};
+</script></body></html>

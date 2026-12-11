@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["446CK2J63U.com.acornaware.BestieAI"],
+        "components": [
+          { "/": "/claim*", "comment": "测评报告领取（测试）" }
+        ]
+      }
+    ]
+  }
+}

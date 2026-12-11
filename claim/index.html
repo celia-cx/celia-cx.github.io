@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>领取页（测试）</title>
+<style>body{font:17px/1.6 -apple-system,sans-serif;margin:0;padding:28px 20px;background:#f4f1ec;color:#111}h1{font-size:22px}
+.code{font:700 28px ui-monospace,monospace;letter-spacing:2px;background:#fff;border:1px solid #ccc;padding:12px;text-align:center;margin:16px 0}
+button{display:block;width:100%;min-height:52px;font-size:18px;border:0;background:#111;color:#fff;border-radius:10px;margin:10px 0}
+.note{font-size:14px;color:#555;word-break:break-all}#st{font-weight:700;color:#c8371e}</style></head>
+<body>
+<h1>这是「没跳进 App」时会看到的领取页</h1>
+<p>看到这页 = 这次点击<b>没有</b>打开 App。</p>
+<div class="code" id="code">—</div>
+<button id="dl">复制领取码并去下载 App</button>
+<button id="cp">只复制，不跳转</button>
+<p id="st"></p>
+<p class="note">浏览器标识：<span id="ua"></span></p>
+<script>
+const c=new URLSearchParams(location.search).get('c')||'BQ-TEST01';
+document.getElementById('code').textContent=c;
+document.getElementById('ua').textContent=navigator.userAgent;
+const text='我刚做完测评，想看完整报告 '+c;
+async function copy(){
+  try{await navigator.clipboard.writeText(text);return 'clipboard API 成功';}
+  catch(e){
+    const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);
+    const ok=document.execCommand('copy');t.remove();
+    return ok?'旧方法 execCommand 成功':'复制失败：'+e;
+  }
+}
+document.getElementById('cp').onclick=async()=>{document.getElementById('st').textContent=await copy();};
+document.getElementById('dl').onclick=async()=>{const r=await copy();document.getElementById('st').textContent=r+'，正在跳 App Store…';setTimeout(()=>{location.href='https://apps.apple.com/app/id6746484030';},600);};
+</script></body></html>
